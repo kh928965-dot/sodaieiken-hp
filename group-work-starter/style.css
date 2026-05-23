@@ -1,0 +1,223 @@
+/* ==========================================================================
+   CSS 変数 (Design Tokens)
+   [Rebuttal: なぜ変数を使うのか？]
+   色を直接 16 進数で書き込むと、後で「やっぱり青系に変えたい」となった時に
+   全行修正する手間（計算コストとミス）が発生するため。
+   ========================================================================== */
+:root {
+    --primary-color: #ea580c; /* サークルのテーマカラー */
+    --text-color: #292524;
+    --bg-color: #ffffff;
+    --card-bg: #ffffff;
+    --gap: 20px;
+}
+
+/* 全体設定 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* [Critical] これがないと padding でサイズが狂う */
+}
+
+body {
+    font-family: sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+}
+
+/* ==========================================================================
+   レイアウト (Flexbox & Grid)
+   ========================================================================== */
+
+/* ヘッダー: 横並び (Flexbox) */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: var(--card-bg);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: var(--gap);
+}
+
+li:hover{
+    transform: translateY(-5px);
+    transition: transform 0.7s;
+}
+
+/* ヒーローエリア */
+.hero {
+    height: 60vh;
+    display: flex;
+    font-size: 3rem;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),url("../photo_37_05 (1).jpg");
+    background-size: cover;
+    color: white;
+    animation: fadein 1.5s ease-out forwards, bgSlider 30s infinite;
+}
+
+/* アクティビティセクション: 面の配置 (Grid) */
+.activities {
+    padding: 60px 5%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.activity-grid {
+    display: grid;
+    /* [Rebuttal: なぜ 1fr ではなく 300px 固定にしないのか？]
+       画面幅に応じて柔軟に伸び縮みさせることで、ある程度のレスポンシブ性を
+       メディアクエリなしで確保するため。 */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--gap);
+}
+
+/* カードのデザイン */
+.card1 {
+    background-image:url(4459509_s.jpg);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    transition: transform 0.3s;
+}
+.card2 {
+    background-image:url(IMG_5508.webp);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    transition: transform 0.3s;
+}
+.card3 {
+    background-image:url(20120523160246125_ja_1.jpg);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    transition: transform 0.3s;
+}
+
+.card1:hover {
+    transform: translateY(-5px);
+    box-shadow: inset 0 0 0 1000px rgba(239, 84, 84, 0.7);
+    color: #ffffff;
+}
+
+.card2:hover {
+    transform: translateY(-5px);
+    box-shadow: inset 0 0 0 1000px rgba(239, 84, 84, 0.7);
+    color: #ffffff;
+}
+
+.card3:hover {
+    transform: translateY(-5px);
+    box-shadow: inset 0 0 0 1000px rgba(239, 84, 84, 0.7);
+    color: #ffffff;
+}
+
+/* フッター */
+.footer {
+    text-align: center;
+    padding: 30px;
+    background-color: #ef5454;
+    color: white;
+}
+
+.nav-list a i {
+    font-size: 3rem; /* 数字を大きくすると拡大する */
+    color: #ef5454;
+    transition: transform 0.7s;
+}
+
+.logo {
+    background-image: url(20210305145551_36613169.jpeg);
+    background-size: contain;
+    background-position: left center;
+    width: 50px;
+    height: 50px;
+}
+
+.logo-text{
+    font-family: "Reggae One",system-ui;
+}
+
+.logo-wrapper{
+    display: flex;
+    align-items: center; 
+    gap: 15px;
+}
+
+.logo-hero{
+    background-image: url(20210305145551_36613169.jpeg);
+    background-size: contain;
+    background-position: left center;
+    width: 100px;
+    height: 100px;
+}
+.text-bg-white{
+    background-color: #ffffff;
+    color: #000000;      
+    padding: 2px 5px;
+    line-height: 2.0;
+}
+
+@keyframes fadein {
+    0% {
+        opacity: 0;                  
+        transform: translateY(50px); 
+    }
+    100% {
+        opacity: 1;                  
+        transform: translateY(0);    
+    }
+}
+
+.slide {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-size: cover;
+    background-position: bottom; 
+    
+    opacity: 0; 
+    animation: fadeSlider 15s infinite; 
+}
+
+@keyframes bgSlider {
+
+    0%, 30% {
+        background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url("../photo_37_05 (1).jpg");
+    }
+    33%, 63% {
+        background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url("IMG_5508.webp"); 
+    }
+    66%, 96% {
+        background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url("1680332357079.jpg"); 
+    }
+    100% {
+        background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url("../photo_37_05 (1).jpg");
+    }
+}
+
+.nav-list a {
+    color: #ef5454;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: transform 0.7s;
+}
+
+.nav-list li {
+    display: flex;
+    align-items: center;
+}
